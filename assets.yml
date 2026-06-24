@@ -1,0 +1,7 @@
+# Asset Pipeline Configuration
+assets.c:
+  prefix: asset_
+  assets/no-image.png:
+    name: background
+  assets/no-icon.png:
+    name: icon

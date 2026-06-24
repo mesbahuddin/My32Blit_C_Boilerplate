@@ -1,0 +1,8 @@
+title: Boilerplate Demo
+description: A pure-C game demo with real metadata.
+author: Antigravity
+version: v1.0.0
+category: demo
+url: https://github.com/32blit/32blit-boilerplate
+icon: assets/no-icon.png
+splash: assets/no-image.png

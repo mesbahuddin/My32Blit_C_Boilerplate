@@ -1,0 +1,60 @@
+{
+  "communities": {
+    "0": [
+      "my32blit_c_boilerplate_syscalls_close",
+      "my32blit_c_boilerplate_syscalls_exit",
+      "my32blit_c_boilerplate_syscalls_fstat",
+      "my32blit_c_boilerplate_syscalls_isatty",
+      "my32blit_c_boilerplate_syscalls_lseek",
+      "my32blit_c_boilerplate_syscalls_read",
+      "my32blit_c_boilerplate_syscalls_sbrk",
+      "my32blit_c_boilerplate_syscalls_write",
+      "syscalls_c"
+    ],
+    "1": [
+      "assets_assets_yml",
+      "assets_background",
+      "assets_icon",
+      "assets_no_icon_png",
+      "assets_no_image_png",
+      "metadata_metadata_yml"
+    ],
+    "2": [
+      "game_c",
+      "my32blit_c_boilerplate_game_init",
+      "my32blit_c_boilerplate_game_render",
+      "my32blit_c_boilerplate_game_update"
+    ],
+    "3": [
+      "cmakelists_cmakelists_txt",
+      "game_game_c",
+      "syscalls_syscalls_c"
+    ]
+  },
+  "cohesion": {
+    "0": 0.22,
+    "1": 0.4,
+    "2": 0.5,
+    "3": 0.67
+  },
+  "gods": [
+    {
+      "id": "assets_background",
+      "label": "asset_background",
+      "degree": 1
+    },
+    {
+      "id": "assets_icon",
+      "label": "asset_icon",
+      "degree": 1
+    }
+  ],
+  "surprises": [],
+  "questions": [
+    {
+      "type": "isolated_nodes",
+      "question": "What connects `asset_background`, `asset_icon` to the rest of the system?",
+      "why": "2 weakly-connected nodes found - possible documentation gaps or missing edges."
+    }
+  ]
+}

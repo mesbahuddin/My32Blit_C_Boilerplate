@@ -1,0 +1,558 @@
+{
+  "nodes": [
+    {
+      "id": "game_c",
+      "label": "game.c",
+      "file_type": "code",
+      "source_file": "game.c",
+      "source_location": "L1"
+    },
+    {
+      "id": "my32blit_c_boilerplate_game_init",
+      "label": "init()",
+      "file_type": "code",
+      "source_file": "game.c",
+      "source_location": "L37"
+    },
+    {
+      "id": "my32blit_c_boilerplate_game_update",
+      "label": "update()",
+      "file_type": "code",
+      "source_file": "game.c",
+      "source_location": "L46"
+    },
+    {
+      "id": "my32blit_c_boilerplate_game_render",
+      "label": "render()",
+      "file_type": "code",
+      "source_file": "game.c",
+      "source_location": "L58"
+    },
+    {
+      "id": "syscalls_c",
+      "label": "syscalls.c",
+      "file_type": "code",
+      "source_file": "syscalls.c",
+      "source_location": "L1"
+    },
+    {
+      "id": "my32blit_c_boilerplate_syscalls_exit",
+      "label": "_exit()",
+      "file_type": "code",
+      "source_file": "syscalls.c",
+      "source_location": "L12"
+    },
+    {
+      "id": "my32blit_c_boilerplate_syscalls_close",
+      "label": "_close()",
+      "file_type": "code",
+      "source_file": "syscalls.c",
+      "source_location": "L17"
+    },
+    {
+      "id": "my32blit_c_boilerplate_syscalls_fstat",
+      "label": "_fstat()",
+      "file_type": "code",
+      "source_file": "syscalls.c",
+      "source_location": "L22"
+    },
+    {
+      "id": "my32blit_c_boilerplate_syscalls_isatty",
+      "label": "_isatty()",
+      "file_type": "code",
+      "source_file": "syscalls.c",
+      "source_location": "L28"
+    },
+    {
+      "id": "my32blit_c_boilerplate_syscalls_lseek",
+      "label": "_lseek()",
+      "file_type": "code",
+      "source_file": "syscalls.c",
+      "source_location": "L33"
+    },
+    {
+      "id": "my32blit_c_boilerplate_syscalls_read",
+      "label": "_read()",
+      "file_type": "code",
+      "source_file": "syscalls.c",
+      "source_location": "L40"
+    },
+    {
+      "id": "my32blit_c_boilerplate_syscalls_write",
+      "label": "_write()",
+      "file_type": "code",
+      "source_file": "syscalls.c",
+      "source_location": "L47"
+    },
+    {
+      "id": "my32blit_c_boilerplate_syscalls_sbrk",
+      "label": "_sbrk()",
+      "file_type": "code",
+      "source_file": "syscalls.c",
+      "source_location": "L54"
+    },
+    {
+      "id": "assets_assets_yml",
+      "label": "assets.yml",
+      "file_type": "document",
+      "source_file": "assets.yml",
+      "source_location": null,
+      "source_url": null,
+      "captured_at": null,
+      "author": null,
+      "contributor": null
+    },
+    {
+      "id": "cmakelists_cmakelists_txt",
+      "label": "CMakeLists.txt",
+      "file_type": "code",
+      "source_file": "CMakeLists.txt",
+      "source_location": null,
+      "source_url": null,
+      "captured_at": null,
+      "author": null,
+      "contributor": null
+    },
+    {
+      "id": "metadata_metadata_yml",
+      "label": "metadata.yml",
+      "file_type": "document",
+      "source_file": "metadata.yml",
+      "source_location": null,
+      "source_url": null,
+      "captured_at": null,
+      "author": "Antigravity",
+      "contributor": null
+    },
+    {
+      "id": "assets_no_icon_png",
+      "label": "no-icon.png",
+      "file_type": "image",
+      "source_file": "assets/no-icon.png",
+      "source_location": null,
+      "source_url": null,
+      "captured_at": null,
+      "author": null,
+      "contributor": null
+    },
+    {
+      "id": "assets_no_image_png",
+      "label": "no-image.png",
+      "file_type": "image",
+      "source_file": "assets/no-image.png",
+      "source_location": null,
+      "source_url": null,
+      "captured_at": null,
+      "author": null,
+      "contributor": null
+    },
+    {
+      "id": "game_game_c",
+      "label": "game.c",
+      "file_type": "code",
+      "source_file": "game.c",
+      "source_location": null,
+      "source_url": null,
+      "captured_at": null,
+      "author": null,
+      "contributor": null
+    },
+    {
+      "id": "syscalls_syscalls_c",
+      "label": "syscalls.c",
+      "file_type": "code",
+      "source_file": "syscalls.c",
+      "source_location": null,
+      "source_url": null,
+      "captured_at": null,
+      "author": null,
+      "contributor": null
+    },
+    {
+      "id": "assets_background",
+      "label": "asset_background",
+      "file_type": "concept",
+      "source_file": "assets.yml",
+      "source_location": null,
+      "source_url": null,
+      "captured_at": null,
+      "author": null,
+      "contributor": null
+    },
+    {
+      "id": "assets_icon",
+      "label": "asset_icon",
+      "file_type": "concept",
+      "source_file": "assets.yml",
+      "source_location": null,
+      "source_url": null,
+      "captured_at": null,
+      "author": null,
+      "contributor": null
+    }
+  ],
+  "edges": [
+    {
+      "source": "game_c",
+      "target": "app",
+      "relation": "imports",
+      "context": "import",
+      "confidence": "EXTRACTED",
+      "source_file": "game.c",
+      "source_location": "L1",
+      "weight": 1.0
+    },
+    {
+      "source": "game_c",
+      "target": "stdio",
+      "relation": "imports",
+      "context": "import",
+      "confidence": "EXTRACTED",
+      "source_file": "game.c",
+      "source_location": "L2",
+      "weight": 1.0
+    },
+    {
+      "source": "game_c",
+      "target": "blit_executable",
+      "relation": "imports",
+      "context": "import",
+      "confidence": "EXTRACTED",
+      "source_file": "game.c",
+      "source_location": "L3",
+      "weight": 1.0
+    },
+    {
+      "source": "game_c",
+      "target": "surface",
+      "relation": "imports",
+      "context": "import",
+      "confidence": "EXTRACTED",
+      "source_file": "game.c",
+      "source_location": "L4",
+      "weight": 1.0
+    },
+    {
+      "source": "game_c",
+      "target": "text",
+      "relation": "imports",
+      "context": "import",
+      "confidence": "EXTRACTED",
+      "source_file": "game.c",
+      "source_location": "L5",
+      "weight": 1.0
+    },
+    {
+      "source": "game_c",
+      "target": "primitive",
+      "relation": "imports",
+      "context": "import",
+      "confidence": "EXTRACTED",
+      "source_file": "game.c",
+      "source_location": "L6",
+      "weight": 1.0
+    },
+    {
+      "source": "game_c",
+      "target": "logger",
+      "relation": "imports",
+      "context": "import",
+      "confidence": "EXTRACTED",
+      "source_file": "game.c",
+      "source_location": "L7",
+      "weight": 1.0
+    },
+    {
+      "source": "game_c",
+      "target": "assets",
+      "relation": "imports",
+      "context": "import",
+      "confidence": "EXTRACTED",
+      "source_file": "game.c",
+      "source_location": "L8",
+      "weight": 1.0
+    },
+    {
+      "source": "game_c",
+      "target": "my32blit_c_boilerplate_game_init",
+      "relation": "contains",
+      "confidence": "EXTRACTED",
+      "source_file": "game.c",
+      "source_location": "L37",
+      "weight": 1.0
+    },
+    {
+      "source": "game_c",
+      "target": "my32blit_c_boilerplate_game_update",
+      "relation": "contains",
+      "confidence": "EXTRACTED",
+      "source_file": "game.c",
+      "source_location": "L46",
+      "weight": 1.0
+    },
+    {
+      "source": "game_c",
+      "target": "my32blit_c_boilerplate_game_render",
+      "relation": "contains",
+      "confidence": "EXTRACTED",
+      "source_file": "game.c",
+      "source_location": "L58",
+      "weight": 1.0
+    },
+    {
+      "source": "syscalls_c",
+      "target": "stat",
+      "relation": "imports",
+      "context": "import",
+      "confidence": "EXTRACTED",
+      "source_file": "syscalls.c",
+      "source_location": "L1",
+      "weight": 1.0
+    },
+    {
+      "source": "syscalls_c",
+      "target": "stdlib",
+      "relation": "imports",
+      "context": "import",
+      "confidence": "EXTRACTED",
+      "source_file": "syscalls.c",
+      "source_location": "L2",
+      "weight": 1.0
+    },
+    {
+      "source": "syscalls_c",
+      "target": "errno",
+      "relation": "imports",
+      "context": "import",
+      "confidence": "EXTRACTED",
+      "source_file": "syscalls.c",
+      "source_location": "L3",
+      "weight": 1.0
+    },
+    {
+      "source": "syscalls_c",
+      "target": "stdio",
+      "relation": "imports",
+      "context": "import",
+      "confidence": "EXTRACTED",
+      "source_file": "syscalls.c",
+      "source_location": "L4",
+      "weight": 1.0
+    },
+    {
+      "source": "syscalls_c",
+      "target": "signal",
+      "relation": "imports",
+      "context": "import",
+      "confidence": "EXTRACTED",
+      "source_file": "syscalls.c",
+      "source_location": "L5",
+      "weight": 1.0
+    },
+    {
+      "source": "syscalls_c",
+      "target": "time",
+      "relation": "imports",
+      "context": "import",
+      "confidence": "EXTRACTED",
+      "source_file": "syscalls.c",
+      "source_location": "L6",
+      "weight": 1.0
+    },
+    {
+      "source": "syscalls_c",
+      "target": "time",
+      "relation": "imports",
+      "context": "import",
+      "confidence": "EXTRACTED",
+      "source_file": "syscalls.c",
+      "source_location": "L7",
+      "weight": 1.0
+    },
+    {
+      "source": "syscalls_c",
+      "target": "times",
+      "relation": "imports",
+      "context": "import",
+      "confidence": "EXTRACTED",
+      "source_file": "syscalls.c",
+      "source_location": "L8",
+      "weight": 1.0
+    },
+    {
+      "source": "syscalls_c",
+      "target": "my32blit_c_boilerplate_syscalls_exit",
+      "relation": "contains",
+      "confidence": "EXTRACTED",
+      "source_file": "syscalls.c",
+      "source_location": "L12",
+      "weight": 1.0
+    },
+    {
+      "source": "syscalls_c",
+      "target": "my32blit_c_boilerplate_syscalls_close",
+      "relation": "contains",
+      "confidence": "EXTRACTED",
+      "source_file": "syscalls.c",
+      "source_location": "L17",
+      "weight": 1.0
+    },
+    {
+      "source": "syscalls_c",
+      "target": "my32blit_c_boilerplate_syscalls_fstat",
+      "relation": "contains",
+      "confidence": "EXTRACTED",
+      "source_file": "syscalls.c",
+      "source_location": "L22",
+      "weight": 1.0
+    },
+    {
+      "source": "syscalls_c",
+      "target": "my32blit_c_boilerplate_syscalls_isatty",
+      "relation": "contains",
+      "confidence": "EXTRACTED",
+      "source_file": "syscalls.c",
+      "source_location": "L28",
+      "weight": 1.0
+    },
+    {
+      "source": "syscalls_c",
+      "target": "my32blit_c_boilerplate_syscalls_lseek",
+      "relation": "contains",
+      "confidence": "EXTRACTED",
+      "source_file": "syscalls.c",
+      "source_location": "L33",
+      "weight": 1.0
+    },
+    {
+      "source": "syscalls_c",
+      "target": "my32blit_c_boilerplate_syscalls_read",
+      "relation": "contains",
+      "confidence": "EXTRACTED",
+      "source_file": "syscalls.c",
+      "source_location": "L40",
+      "weight": 1.0
+    },
+    {
+      "source": "syscalls_c",
+      "target": "my32blit_c_boilerplate_syscalls_write",
+      "relation": "contains",
+      "confidence": "EXTRACTED",
+      "source_file": "syscalls.c",
+      "source_location": "L47",
+      "weight": 1.0
+    },
+    {
+      "source": "syscalls_c",
+      "target": "my32blit_c_boilerplate_syscalls_sbrk",
+      "relation": "contains",
+      "confidence": "EXTRACTED",
+      "source_file": "syscalls.c",
+      "source_location": "L54",
+      "weight": 1.0
+    },
+    {
+      "source": "cmakelists_cmakelists_txt",
+      "target": "metadata_metadata_yml",
+      "relation": "references",
+      "confidence": "EXTRACTED",
+      "confidence_score": 1.0,
+      "source_file": "CMakeLists.txt",
+      "source_location": 11,
+      "weight": 1.0
+    },
+    {
+      "source": "cmakelists_cmakelists_txt",
+      "target": "assets_assets_yml",
+      "relation": "references",
+      "confidence": "EXTRACTED",
+      "confidence_score": 1.0,
+      "source_file": "CMakeLists.txt",
+      "source_location": 15,
+      "weight": 1.0
+    },
+    {
+      "source": "cmakelists_cmakelists_txt",
+      "target": "game_game_c",
+      "relation": "references",
+      "confidence": "EXTRACTED",
+      "confidence_score": 1.0,
+      "source_file": "CMakeLists.txt",
+      "source_location": 10,
+      "weight": 1.0
+    },
+    {
+      "source": "cmakelists_cmakelists_txt",
+      "target": "syscalls_syscalls_c",
+      "relation": "references",
+      "confidence": "EXTRACTED",
+      "confidence_score": 1.0,
+      "source_file": "CMakeLists.txt",
+      "source_location": 10,
+      "weight": 1.0
+    },
+    {
+      "source": "assets_assets_yml",
+      "target": "assets_no_image_png",
+      "relation": "references",
+      "confidence": "EXTRACTED",
+      "confidence_score": 1.0,
+      "source_file": "assets.yml",
+      "source_location": 4,
+      "weight": 1.0
+    },
+    {
+      "source": "assets_assets_yml",
+      "target": "assets_no_icon_png",
+      "relation": "references",
+      "confidence": "EXTRACTED",
+      "confidence_score": 1.0,
+      "source_file": "assets.yml",
+      "source_location": 6,
+      "weight": 1.0
+    },
+    {
+      "source": "metadata_metadata_yml",
+      "target": "assets_no_icon_png",
+      "relation": "references",
+      "confidence": "EXTRACTED",
+      "confidence_score": 1.0,
+      "source_file": "metadata.yml",
+      "source_location": 7,
+      "weight": 1.0
+    },
+    {
+      "source": "metadata_metadata_yml",
+      "target": "assets_no_image_png",
+      "relation": "references",
+      "confidence": "EXTRACTED",
+      "confidence_score": 1.0,
+      "source_file": "metadata.yml",
+      "source_location": 8,
+      "weight": 1.0
+    },
+    {
+      "source": "assets_background",
+      "target": "assets_no_image_png",
+      "relation": "implements",
+      "confidence": "EXTRACTED",
+      "confidence_score": 1.0,
+      "source_file": "assets.yml",
+      "source_location": 5,
+      "weight": 1.0
+    },
+    {
+      "source": "assets_icon",
+      "target": "assets_no_icon_png",
+      "relation": "implements",
+      "confidence": "EXTRACTED",
+      "confidence_score": 1.0,
+      "source_file": "assets.yml",
+      "source_location": 7,
+      "weight": 1.0
+    }
+  ],
+  "hyperedges": [],
+  "input_tokens": 2434,
+  "output_tokens": 1837
+}
