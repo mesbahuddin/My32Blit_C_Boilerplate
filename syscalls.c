@@ -6,6 +6,7 @@
 #include <time.h>
 #include <sys/time.h>
 #include <sys/times.h>
+#include "memory_bounds.h"
 
 extern int errno;
 
@@ -47,20 +48,15 @@ int _write(int file, char *ptr, int len) {
 }
 
 caddr_t _sbrk(int incr) {
-    extern char _end; // Symbol defined in linker script
-    static char *heap_end;
-    char *prev_heap_end;
-
-    if (heap_end == 0) {
-        heap_end = &_end;
+    extern char __heap_start, __heap_end;
+    static uintptr_t heap_end;
+    uintptr_t previous;
+    if (!blit_heap_adjust((uintptr_t)&__heap_start, (uintptr_t)&__heap_end,
+                          &heap_end, incr, &previous)) {
+        errno = ENOMEM;
+        return (caddr_t)-1;
     }
-    prev_heap_end = heap_end;
-
-    // Check if we stay within RAM_D3 or MAIN_RAM depending on layout
-    // For now, just increment.
-    heap_end += incr;
-
-    return (caddr_t) prev_heap_end;
+    return (caddr_t)previous;
 }
 
 int _getpid(void) {
