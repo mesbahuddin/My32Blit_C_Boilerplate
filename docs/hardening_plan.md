@@ -8,4 +8,4 @@ Boilerplate work is concentrated in P1 (bounded heap and deterministic custom-se
 
 Recommended follow-on features are a separate minimal game template, a memory/audio diagnostics tab, and demonstrations of recovery from missing assets or invalid saves. Keep the playground useful as a feature reference while offering a smaller starting point for games.
 
-No hardening implementation has started. The plan was written after committing the existing state; generated indexes and caches remain local.
+Phase 0 verification infrastructure is implemented; P1–P5 fixes have not started. See [verification](verification.md). Generated indexes and caches were deleted at the user's request and are now ignored.

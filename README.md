@@ -2,6 +2,10 @@
 
 This is a comprehensive, interactive **SDK Playground** template designed to demonstrate almost all features of the **32Blit C SDK**. It serves as both an educational playground and a reference codebase for building new games and applications.
 
+See [baseline verification](docs/verification.md) for the coordinated regression
+and fresh-build command. The hardening audit findings remain pending; a
+successful baseline build is not a runtime correctness guarantee.
+
 ---
 
 ## 🎮 Playground Features & Tabs

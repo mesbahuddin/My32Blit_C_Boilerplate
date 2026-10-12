@@ -5,3 +5,7 @@ build/
 *.elf
 *.blit
 *.map
+
+# Generated code indexes and caches
+.repowise/
+.gitnexus/
