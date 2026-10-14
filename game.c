@@ -241,8 +241,13 @@ void init(uint32_t time) {
 
     // 2. Load Packed Graphic Assets
     // We parse PNG raw headers and register them into standalone surfaces
-    blit_surface_load(&bg_surface, asset_background);
-    blit_surface_load(&icon_surface, asset_icon);
+    blit_surface_unload(&bg_surface);
+    blit_surface_unload(&icon_surface);
+    if (!blit_surface_load_sized(&bg_surface, asset_background, asset_background_length) ||
+        !blit_surface_load_sized(&icon_surface, asset_icon, asset_icon_length)) {
+        blit_debug("Failed to decode playground sprites");
+        exit(1);
+    }
     
     // Bind main framebuffer sprites pointer to our loaded icon surface
     blit_fb.sprites = &icon_surface;
