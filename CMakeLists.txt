@@ -13,3 +13,9 @@ blit_executable(${PROJECT_NAME}
 
 # 3. Process assets
 blit_assets_yaml(${PROJECT_NAME} "${CMAKE_CURRENT_SOURCE_DIR}/assets.yml")
+
+option(BLIT_BUILD_P1_DIAGNOSTIC "Build standalone memory/startup hardware checks" OFF)
+if(BLIT_BUILD_P1_DIAGNOSTIC)
+    blit_executable(p1_memory "diagnostics/p1_memory.c;syscalls.c"
+        "${CMAKE_CURRENT_SOURCE_DIR}/diagnostics/metadata.yml")
+endif()
