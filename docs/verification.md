@@ -1,11 +1,5 @@
-# Boilerplate baseline verification
+# Template verification
 
-Run the coordinated [Phase 0 verification workflow](../../My32Blit_C_Tools/docs/verification.md):
+Run the [full strict workspace gate](../../My32Blit_C_Tools/docs/verification.md) using the pinned environment. It makes a fresh template build, verifies its RAM/ELF/package/sprites, executes production startup/heap/bridge code under ARM emulation, and tests actual incremental builds on disposable copies. P5 has 69 passing host/ARM checks; hardware checks are separately recorded in the SDK release status.
 
-```powershell
-& ../My32Blit_C_Tools/.venv/Scripts/python.exe -B ../My32Blit_C_Tools/verify_workspace.py
-```
-
-It builds this template in a new directory, validates its emitted package against its `.bin`, and checks actual ELF relocation behavior. Generated sprite and memory-layout reports preserve audit evidence. Existing known defects remain visible as expected failures; this phase introduces regression infrastructure without correcting those defects.
-
-P1 also executes the real template heap source and shared startup assembly in ARM CPU tests. The heap is bounded by explicit SDK linker symbols; custom initialized/zeroed sections are checked through dirty-memory relaunch. See [P1 memory layout and limits](../../My32Blit_C/docs/09_phase1_memory.md).
+The paired [P4 diagnostics](../diagnostics/P4.md) verified saves/output cleanup/recovery on device. The updated playground save/output UI is a separate P5 walkthrough. No full-game or physical power-loss certification is implied.

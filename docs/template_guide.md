@@ -1,67 +1,20 @@
-# My32Blit_C Boilerplate Template Guide
+# Playground and template guide
 
-This guide describes the structure of the boilerplate repository, how to navigate its systems playground, and how to adapt it to create your own C-API games.
+`game.c` provides user `init/update/render`, `syscalls.c` bounds the newlib heap, `metadata.yml` describes package display fields, and `assets.yml` builds C arrays. The SDK supplies the linker script/startup/bridge; this repository does not maintain a separate `app.ld`.
 
----
+[Build/setup](../../My32Blit_C/docs/01_getting_started.md) and [API lifecycle](../../My32Blit_C/docs/05_api_reference.md) describe the supported contracts. `cmake --preset MinSizeRel` followed by `cmake --build --preset MinSizeRel` produces `build/MinSizeRel/my_game.blit` when run here. To select just packaging use `--target my_game_package`. Validate before copying to `/games` on the device.
 
-## 1. Boilerplate Structure
+| Tab | Controls and behavior |
+|---|---|
+| All | LEFT/RIGHT select tabs; joystick click or UP+MENU changes resolution; MENU toggles stats |
+| 0 primitives | X changes resolution; inspect font, shape and icon rendering |
+| 1 synth | UP/DOWN choose waveform; A/B/X/Y play notes; joystick changes pitch/decay |
+| 2 particles | A/B/X/Y generate particles, LED flashes and rumble; tilt changes gravity |
+| 3 sensors | Input/tilt telemetry; X toggles requested brightness 0.5/1.0 |
+| 4 saves/files | UP/DOWN change value; B saves, A loads; X switches slot 0/1; Y appends and reads the app log |
 
-The template is designed as a standalone project referencing the `My32Blit_C` SDK. It contains:
+The stable identity is `my32blit_playground`. New projects should choose their own stable ID before save/load and retain it across package renaming. Save slots have CRC envelopes/backup recovery; the demo log is the shared SD-root `playlog.txt`; arbitrary file paths are not automatically namespaced. Old global `save.dat` is not automatically imported. [P4 format and hardware evidence](../../My32Blit_C/docs/14_phase4_api_saves_outputs.md).
 
-* **`game.c`**: The main application file containing the lifecycle entry points (`init`, `update`, `render`) and the multi-tab interactive dashboard demo.
-* **`syscalls.c`**: Standard stub functions required by GCC Newlib for bare-metal embedded builds (e.g. `_sbrk` heap allocation wrapper).
-* **`app.ld`**: Memory layout descriptor mapping executable regions.
-* **`assets.yml`**: Asset compiler config. Packaged with a default background page and game controller icon.
-* **`metadata.yml`**: Application properties (title, author, categories, description, icon) parsed by the firmware launcher.
+To turn this into a game, keep the bounded syscalls and lifecycle entry points, replace the demo state/rendering and define only needed assets. Remove unused example code rather than changing shared SDK behavior. Use length-aware sprite loading for external bytes and release decoded surfaces. Return nonzero from update to exit, or use HOME. Blocking game loops must cooperate with input/flip/watchdog APIs. Outputs and audio callbacks are cleaned when leaving an app.
 
----
-
-## 2. Navigating the Playground Controls
-
-The boilerplate project includes a 5-tab systems inspector to demonstrate all SDK modules:
-
-| Tab Index | Tab Title | DPAD Controls | Action Buttons | Joystick / Tilt |
-| :--- | :--- | :--- | :--- | :--- |
-| **Tab 0** | Vector Drawing | — | **X**: Toggle HIRES / LORES | **JOYCLK**: Toggle resolution |
-| **Tab 1** | Audio Synth | **Up / Down**: Waveform | **A/B/X/Y**: C4/D4/E4/F4 keys | **Joystick**: Pitch / ADSR decay |
-| **Tab 2** | Physics Sparks | — | **A/B/X/Y**: Detonate sparks | **Tilt**: Shifts gravity direction |
-| **Tab 3** | Input Meters | — | — | **Buttons/Tilt**: Gauge monitors |
-| **Tab 4** | Saves & File I/O | **Up / Down**: Adjust value | **A**: Load / **B**: Save slot<br>**X**: Write log / **Y**: Read log | — |
-
-* **Global Navigation**: Press **DPAD Left** or **DPAD Right** to switch tabs. Press **MENU** by itself to show/hide the performance profiler gauge.
-
----
-
-## 3. Customizing the Boilerplate for Your Game
-
-To turn this template into your own custom game or app:
-
-### Step 1: Clean Up the Code
-Open `game.c` and remove the tabs switcher code:
-1. Delete the tab rendering sections (`switch (current_tab)`) inside `render()`.
-2. Delete the tab update logic (`if (current_tab == ...)`) inside `update()`.
-3. Keep the core structures: `blit_set_screen_mode()` call in `init()`, and basic background drawing in `render()`.
-
-### Step 2: Configure Game Properties
-Open `metadata.yml` and personalize the game headers:
-```yaml
-title: My Retro Game
-description: A custom 32blit action game.
-author: Your Name
-version: 1.0.0
-```
-
-### Step 3: Set Up Your Assets
-Place your sprites, tilemaps, or raw sound files inside the `assets/` folder, register them in `assets.yml`, and build the project to auto-generate the C structures in `assets.h`.
-
----
-
-## 4. Reading Inputs in Your Code
-
-The SDK updates inputs once per logic frame. You can inspect inputs using:
-
-* **Button Press Transitions**: `blit_buttons_pressed(BLIT_BUTTON_A)` checks if button A was newly pressed this frame (ideal for jumps, menu select, firing).
-* **Button Held States**: `blit_buttons_state(BLIT_BUTTON_DPAD_UP)` checks if the button is currently held down (ideal for continuous movement).
-* **Analog Joystick Reading**:
-  * `blit_input.joystick.x` and `blit_input.joystick.y` return values between `-1.0f` and `1.0f`.
-  * *Note: When the `Joy/DPAD Link` setting is enabled in the system menu, joystick tilts also emulate DPAD button presses.*
+Optional diagnostics: configure `BLIT_BUILD_P1_DIAGNOSTIC=ON` for memory/startup checks and `BLIT_BUILD_P4_DIAGNOSTIC=ON` for paired save/output contracts. The latter apps have independent IDs and are diagnostic packages, not dependencies of the playground. Their device acceptance does not substitute for checking the playground's own UI.
