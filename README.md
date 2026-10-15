@@ -16,3 +16,5 @@ Validate `build/MinSizeRel/my_game.blit`, then copy to the handheld's `/games` d
 LEFT/RIGHT select tabs. Tab 2 action buttons drive particles/LED/rumble; tab 3 X toggles brightness; tab 4 UP/DOWN changes value, B saves, A loads, X changes slot and Y appends/reads a log. HOME exits through firmware cleanup. The stable save identity is `my32blit_playground`; choose a different ID for a new game.
 
 Optional P1/P4 diagnostics are documented in `diagnostics/`. The [release matrix](../My32Blit_C/docs/15_phase5_release.md) records current compatibility and pending checks.
+
+For a small game without the playground tabs, use the Tools [minimal game generator](../My32Blit_C_Tools/docs/project_generator.md). It creates its own C source, bounded heap stubs, metadata/assets and build presets while keeping this playground available as a reference.
