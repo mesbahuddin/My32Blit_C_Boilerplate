@@ -152,8 +152,8 @@ static void spawn_particle_burst(void) {
 
 /* --- Persistent Saves & File I/O State (Tab 4) --- */
 static uint32_t saved_highscore = 1000;
-static char file_log_content[128] = "Press X to write session log to playlog.txt";
-static char file_read_buffer[128] = "No data read. Press Y to read from playlog.txt";
+static char file_log_content[128] = "Press Y to append/read playlog.txt";
+static char file_read_buffer[128] = "Press Y to append and read playlog.txt";
 static bool save_alert_active = false;
 static uint32_t save_alert_time = 0;
 static char save_alert_message[64];
