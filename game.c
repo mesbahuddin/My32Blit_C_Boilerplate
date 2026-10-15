@@ -156,14 +156,15 @@ static char file_log_content[128] = "Press X to write session log to playlog.txt
 static char file_read_buffer[128] = "No data read. Press Y to read from playlog.txt";
 static bool save_alert_active = false;
 static uint32_t save_alert_time = 0;
-static const char *save_alert_message = "";
+static char save_alert_message[64];
+static int selected_save_slot = 0;
 
 /**
  * @brief Saves highscore state persistently via standard SDK save wrapper.
  */
 static void perform_save(void) {
-    bool ok = blit_save_data(&saved_highscore, sizeof(saved_highscore), 0);
-    save_alert_message = ok ? "DATA SAVED TO SLOT 0" : "SAVE OPERATION FAILED";
+    bool ok = blit_save_data(&saved_highscore, sizeof(saved_highscore), selected_save_slot);
+    snprintf(save_alert_message, sizeof(save_alert_message), ok ? "SAVED SLOT %d" : "SAVE FAILED (SLOT %d)", selected_save_slot);
     save_alert_active = true;
     save_alert_time = blit_now() + 1500;
     play_synth_note(800, 100);
@@ -173,8 +174,8 @@ static void perform_save(void) {
  * @brief Loads highscore state persistently via standard SDK load wrapper.
  */
 static void perform_load(void) {
-    bool ok = blit_load_data(&saved_highscore, sizeof(saved_highscore), 0);
-    save_alert_message = ok ? "DATA LOADED FROM SLOT 0" : "NO SAVE FOUND (SLOT 0)";
+    bool ok = blit_load_data(&saved_highscore, sizeof(saved_highscore), selected_save_slot);
+    snprintf(save_alert_message, sizeof(save_alert_message), ok ? "LOADED SLOT %d" : "NO VALID SAVE (SLOT %d)", selected_save_slot);
     save_alert_active = true;
     save_alert_time = blit_now() + 1500;
     play_synth_note(600, 100);
@@ -235,6 +236,8 @@ static void read_session_log(void) {
 void init(uint32_t time) {
     (void)time;
     LOG_INFO("PLAYGROUND", "Initializing SDK Playground Application...");
+    if (!blit_set_save_identity("my32blit_playground"))
+        LOG_WARN("PLAYGROUND", "Per-game save capability unavailable");
 
     // 1. Initialize Screen Mode
     blit_set_screen_mode(current_mode);
@@ -382,6 +385,9 @@ int HOT_CODE update(uint32_t time) {
         // Tick-update the active SDK particle array
         blit_particle_generator_update(&particle_gen, 10);
     }
+    else if (current_tab == 3) {
+        if (blit_buttons_pressed(BLIT_BUTTON_X)) blit_backlight = blit_backlight < 1.0f ? 1.0f : 0.5f;
+    }
     else if (current_tab == 4) {
         // Persistent Slot Modification (Saves API)
         if (blit_buttons_pressed(BLIT_BUTTON_DPAD_UP)) {
@@ -399,11 +405,9 @@ int HOT_CODE update(uint32_t time) {
             perform_load();
         }
 
-        // File logs operations triggers
-        if (blit_buttons_pressed(BLIT_BUTTON_X)) {
-            write_session_log();
-        }
+        if (blit_buttons_pressed(BLIT_BUTTON_X)) selected_save_slot = 1 - selected_save_slot;
         if (blit_buttons_pressed(BLIT_BUTTON_Y)) {
+            write_session_log();
             read_session_log();
         }
     }
@@ -705,11 +709,12 @@ void render(uint32_t time) {
             // Vibration/LED details with bridge sync explanation
             blit_fb.pen = blit_pen_init(120, 140, 160, 255);
             char haptic_str[64];
-            sprintf(haptic_str, "LED: R=%d G=%d B=%d (Local fade)", blit_LED.r, blit_LED.g, blit_LED.b);
+            sprintf(haptic_str, "LED: R=%d G=%d B=%d (Device output)", blit_LED.r, blit_LED.g, blit_LED.b);
             blit_surface_text(&blit_fb, haptic_str, &blit_minimal_font, blit_point_init(sc_x(10), sc_y(78)), true, BLIT_ALIGN_LEFT);
 
-            sprintf(haptic_str, "Haptics Vibe: %.2f (Bridge sync limit)", (double)blit_vibration);
+            sprintf(haptic_str, "Haptics Vibe: %.2f (Device output)", (double)blit_vibration);
             blit_surface_text(&blit_fb, haptic_str, &blit_minimal_font, blit_point_init(sc_x(10), sc_y(88)), true, BLIT_ALIGN_LEFT);
+            blit_surface_text(&blit_fb, "[X] Toggle backlight", &blit_minimal_font, blit_point_init(sc_x(10), sc_y(100)), true, BLIT_ALIGN_LEFT);
             break;
         }
 
@@ -720,7 +725,7 @@ void render(uint32_t time) {
 
             // Persistent variable slot demo
             char score_str[48];
-            sprintf(score_str, "Highscore value: %lu", (unsigned long)saved_highscore);
+            snprintf(score_str, sizeof(score_str), "Slot %d value: %lu", selected_save_slot, (unsigned long)saved_highscore);
             blit_fb.pen = blit_pen_init(0, 255, 200, 255);
             blit_surface_text(&blit_fb, score_str, &blit_minimal_font, blit_point_init(sc_x(10), sc_y(32)), true, BLIT_ALIGN_LEFT);
 
@@ -729,8 +734,8 @@ void render(uint32_t time) {
 
             // File operations directions
             blit_fb.pen = blit_pen_init(0, 190, 255, 255);
-            blit_surface_text(&blit_fb, "[X] Write session log to playlog.txt", &blit_minimal_font, blit_point_init(sc_x(10), sc_y(56)), true, BLIT_ALIGN_LEFT);
-            blit_surface_text(&blit_fb, "[Y] Read data back from playlog.txt", &blit_minimal_font, blit_point_init(sc_x(10), sc_y(66)), true, BLIT_ALIGN_LEFT);
+            blit_surface_text(&blit_fb, "[X] Switch save slot 0 / 1", &blit_minimal_font, blit_point_init(sc_x(10), sc_y(56)), true, BLIT_ALIGN_LEFT);
+            blit_surface_text(&blit_fb, "[Y] Append log and read back", &blit_minimal_font, blit_point_init(sc_x(10), sc_y(66)), true, BLIT_ALIGN_LEFT);
 
             // Live contents read from log
             blit_fb.pen = blit_pen_init(120, 130, 140, 255);

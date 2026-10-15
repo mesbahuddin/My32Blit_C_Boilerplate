@@ -19,3 +19,17 @@ if(BLIT_BUILD_P1_DIAGNOSTIC)
     blit_executable(p1_memory "diagnostics/p1_memory.c;syscalls.c"
         "${CMAKE_CURRENT_SOURCE_DIR}/diagnostics/metadata.yml")
 endif()
+
+option(BLIT_BUILD_P4_DIAGNOSTIC "Build standalone save/API/output hardware checks" OFF)
+if(BLIT_BUILD_P4_DIAGNOSTIC)
+    foreach(variant IN ITEMS a b)
+        blit_executable(p4_${variant} "diagnostics/p4_contract.c;syscalls.c"
+            "${CMAKE_CURRENT_SOURCE_DIR}/diagnostics/p4_${variant}.yml")
+        if(variant STREQUAL "a")
+            set(p4_number 1)
+        else()
+            set(p4_number 2)
+        endif()
+        target_compile_definitions(p4_${variant} PRIVATE BLIT_P4_ID="p4_contract_${variant}" BLIT_P4_NUMBER=${p4_number})
+    endforeach()
+endif()
