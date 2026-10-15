@@ -18,3 +18,5 @@ LEFT/RIGHT select tabs. Tab 2 action buttons drive particles/LED/rumble; tab 3 X
 Optional P1/P4 diagnostics are documented in `diagnostics/`. The [release matrix](../My32Blit_C/docs/15_phase5_release.md) records current compatibility and pending checks.
 
 For a small game without the playground tabs, use the Tools [minimal game generator](../My32Blit_C_Tools/docs/project_generator.md). It creates its own C source, bounded heap stubs, metadata/assets and build presets while keeping this playground available as a reference.
+
+Tab 5 adds [memory/audio diagnostics](../My32Blit_C/docs/16_optional_memory_audio_diagnostics.md): heap usage/peak, allocation failures, PCM queue events and millisecond frame timing, with explicit allocation/free/failure/PCM test controls. Runtime counters require API 1.2; existing save/output behavior remains available on 1.1 firmware.

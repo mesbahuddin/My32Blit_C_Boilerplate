@@ -11,6 +11,8 @@ blit_executable(${PROJECT_NAME}
     "${CMAKE_CURRENT_SOURCE_DIR}/metadata.yml"
 )
 
+blit_track_allocations(${PROJECT_NAME})
+
 # 3. Process assets
 blit_assets_yaml(${PROJECT_NAME} "${CMAKE_CURRENT_SOURCE_DIR}/assets.yml")
 

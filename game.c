@@ -41,7 +41,7 @@ static inline int sc_y(int y) {
 }
 
 /* --- Navigation & State Management --- */
-#define NUM_TABS 5
+#define NUM_TABS 6
 static int current_tab = 0;
 static blit_screen_mode_t current_mode = BLIT_SCREEN_MODE_LORES;
 static bool show_profiler = false;
@@ -52,6 +52,62 @@ static uint32_t render_duration = 0;
 static uint32_t last_fps_update = 0;
 static uint32_t frame_count = 0;
 static uint32_t current_fps = 0;
+static uint32_t frame_interval_ms, peak_frame_interval_ms, previous_render_ms;
+static bool have_previous_render;
+static blit_heap_diagnostics_t heap_diagnostics;
+static blit_runtime_diagnostics_t runtime_diagnostics;
+static bool runtime_available;
+static uint32_t diagnostics_time;
+static void *diagnostic_block;
+static void *volatile diagnostic_probe;
+static volatile size_t diagnostic_request = SIZE_MAX;
+
+static void update_diagnostics(uint32_t time) {
+    if (blit_buttons_pressed(BLIT_BUTTON_A) && !diagnostic_block) diagnostic_block = malloc(512);
+    if (blit_buttons_pressed(BLIT_BUTTON_B)) { free(diagnostic_block); diagnostic_block = NULL; }
+    if (blit_buttons_pressed(BLIT_BUTTON_X)) {
+        diagnostic_probe = malloc(diagnostic_request);
+        free(diagnostic_probe);
+        diagnostic_probe = NULL;
+    }
+    if (blit_buttons_pressed(BLIT_BUTTON_Y)) {
+        int16_t samples[256];
+        for (unsigned i = 0; i < 256; ++i) samples[i] = i % 50 < 25 ? 2000 : -2000;
+        blit_audio_pcm_push(samples, 256);
+    }
+    if (time - diagnostics_time >= 100) {
+        blit_get_heap_diagnostics(&heap_diagnostics);
+        runtime_available = blit_get_runtime_diagnostics(&runtime_diagnostics, sizeof(runtime_diagnostics));
+        diagnostics_time = time;
+    }
+}
+static void diagnostic_line(int row, const char *text) {
+    blit_surface_text(&blit_fb, text, &blit_minimal_font,
+                      blit_point_init(sc_x(4), sc_y(18 + row * 8)), true, BLIT_ALIGN_LEFT);
+}
+static void render_diagnostics(void) {
+    char text[80];
+    blit_fb.pen = blit_pen_init(190, 230, 240, 255);
+    snprintf(text, sizeof(text), "App brk %lu/%lu", (unsigned long)heap_diagnostics.state.committed, (unsigned long)heap_diagnostics.state.capacity); diagnostic_line(0, text);
+    snprintf(text, sizeof(text), "Peak %lu Reserve %lu", (unsigned long)heap_diagnostics.state.peak_committed, (unsigned long)heap_diagnostics.state.uncommitted); diagnostic_line(1, text);
+    snprintf(text, sizeof(text), "Alloc %lu Free %lu", (unsigned long)heap_diagnostics.allocated_bytes, (unsigned long)heap_diagnostics.free_arena_bytes); diagnostic_line(2, text);
+    if (heap_diagnostics.flags & BLIT_HEAP_ALLOC_FAILURES)
+        snprintf(text, sizeof(text), "Fail %lu Sbrk %lu", (unsigned long)heap_diagnostics.allocation_failures, (unsigned long)heap_diagnostics.state.break_failures);
+    else snprintf(text, sizeof(text), "Alloc tracking unavailable");
+    diagnostic_line(3, text);
+    if (runtime_available) {
+        snprintf(text, sizeof(text), "Largest N/A FW brk %lu", (unsigned long)runtime_diagnostics.firmware_heap.state.committed); diagnostic_line(4, text);
+        snprintf(text, sizeof(text), "PCM %lu/%lu peak %lu", (unsigned long)runtime_diagnostics.pcm.fill, (unsigned long)runtime_diagnostics.pcm.capacity, (unsigned long)runtime_diagnostics.pcm.peak_fill); diagnostic_line(5, text);
+        snprintf(text, sizeof(text), "Empty %lu Drop %lu", (unsigned long)runtime_diagnostics.pcm.empty_events, (unsigned long)runtime_diagnostics.pcm.dropped); diagnostic_line(6, text);
+    } else {
+        diagnostic_line(4, "Largest free block: N/A");
+        diagnostic_line(5, "Runtime needs firmware 1.2");
+    }
+    snprintf(text, sizeof(text), "FPS %lu F%lu Max%lu ms", (unsigned long)current_fps, (unsigned long)frame_interval_ms, (unsigned long)peak_frame_interval_ms); diagnostic_line(7, text);
+    snprintf(text, sizeof(text), "Logic %lu Render %lu ms", (unsigned long)logic_duration, (unsigned long)render_duration); diagnostic_line(8, text);
+    diagnostic_line(9, "A:512 B:free X:fail");
+    diagnostic_line(10, "Y: PCM burst");
+}
 
 /* --- Asset Surfaces ---
  * Standard 32blit graphics require loading raw binary assets compiled from assets.yml
@@ -412,6 +468,8 @@ int HOT_CODE update(uint32_t time) {
         }
     }
 
+    if (current_tab == 5) update_diagnostics(blit_now());
+
     logic_duration = blit_now() - update_start;
     return 0;
 }
@@ -432,7 +490,8 @@ static void render_header_bar(void) {
         "2. AUDIO & SYNTH",
         "3. PHYSICS SPARKS",
         "4. INPUT METERS",
-        "5. FILE SYSTEM / SAVES"
+        "5. FILE SYSTEM / SAVES",
+        "6. MEMORY / AUDIO"
     };
 
     blit_fb.pen = blit_pen_init(0, 200, 255, 255);
@@ -508,6 +567,12 @@ static void draw_telemetry_bar(int y, const char *label, float val, float min_va
 void render(uint32_t time) {
     (void)time;
     uint32_t render_start = blit_now();
+    if (have_previous_render) {
+        frame_interval_ms = render_start - previous_render_ms;
+        if (frame_interval_ms > peak_frame_interval_ms) peak_frame_interval_ms = frame_interval_ms;
+    }
+    previous_render_ms = render_start;
+    have_previous_render = true;
 
     // 1. Draw dynamic background grid
     blit_fb.pen = blit_pen_init(8, 12, 22, 255); // Rich midnight navy
@@ -749,6 +814,7 @@ void render(uint32_t time) {
             blit_surface_text(&blit_fb, file_read_buffer, &blit_minimal_font, blit_point_init(sc_x(10), sc_y(105)), true, BLIT_ALIGN_LEFT);
             break;
         }
+        case 5: render_diagnostics(); break;
     }
 
     // 4. Save/Load Overlay notification
