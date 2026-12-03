@@ -5,10 +5,12 @@
             "name": "MinSizeRel",
             "generator": "Ninja",
             "binaryDir": "${sourceDir}/build/${presetName}",
-            "toolchainFile": "${sourceDir}/../My32Blit_C/cmake/32blit-app.toolchain",
+            "toolchainFile": "${sourceDir}/../My32Blit_AtlasOs/kernel/src/cmake/toolchains/gcc-arm-none-eabi.cmake",
             "cacheVariables": {
                 "CMAKE_BUILD_TYPE": "MinSizeRel",
-                "CMAKE_EXPORT_COMPILE_COMMANDS": "ON"
+                "CMAKE_EXPORT_COMPILE_COMMANDS": "ON",
+                "BLIT_SDK_DIR": "${sourceDir}/../My32Blit_AtlasOs/kernel/src",
+                "TOOLS_DIR": "${sourceDir}/../My32Blit_C_Tools"
             }
         }
     ],

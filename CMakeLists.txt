@@ -2,8 +2,14 @@ cmake_minimum_required(VERSION 3.22)
 
 project(my_game C ASM)
 
-# 1. Include the My32Blit_C SDK
-include("${CMAKE_CURRENT_SOURCE_DIR}/../My32Blit_C/My32Blit_C.cmake")
+# 1. Include the Atlas OS / 32Blit C SDK v2.2
+if(NOT DEFINED BLIT_SDK_DIR)
+    get_filename_component(BLIT_SDK_DIR "${CMAKE_CURRENT_SOURCE_DIR}/../My32Blit_AtlasOs/kernel/src" ABSOLUTE)
+endif()
+if(NOT DEFINED TOOLS_DIR)
+    get_filename_component(TOOLS_DIR "${CMAKE_CURRENT_SOURCE_DIR}/../My32Blit_C_Tools" ABSOLUTE)
+endif()
+include("${BLIT_SDK_DIR}/My32Blit_C.cmake")
 
 # 2. Define the game executable
 blit_executable(${PROJECT_NAME} 

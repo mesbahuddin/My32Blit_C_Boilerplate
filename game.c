@@ -20,6 +20,8 @@
  */
 
 #include "engine/engine.h"
+#include "engine/game_helpers.h"
+#include "engine/audio/sfx.h"
 #include "logger/logger.h"
 #include "assets.h"
 #include <stdio.h>
@@ -104,7 +106,7 @@ static void render_diagnostics(void) {
         diagnostic_line(5, "Runtime needs firmware 1.2");
     }
     snprintf(text, sizeof(text), "FPS %lu F%lu Max%lu ms", (unsigned long)current_fps, (unsigned long)frame_interval_ms, (unsigned long)peak_frame_interval_ms); diagnostic_line(7, text);
-    snprintf(text, sizeof(text), "Logic %lu Render %lu ms", (unsigned long)logic_duration, (unsigned long)render_duration); diagnostic_line(8, text);
+    snprintf(text, sizeof(text), "Logic %lu Render %lu us", (unsigned long)logic_duration, (unsigned long)render_duration); diagnostic_line(8, text);
     diagnostic_line(9, "A:512 B:free X:fail");
     diagnostic_line(10, "Y: PCM burst");
 }
@@ -335,9 +337,9 @@ void init(uint32_t time) {
  * @param  time System ticks elapsed since startup (ms).
  * @return Returns exit code (always 0 to keep application looping).
  */
-int HOT_CODE update(uint32_t time) {
+int update(uint32_t time) {
     (void)time;
-    uint32_t update_start = blit_now();
+    uint32_t update_start = blit_now_us();
 
     /* Dynamic Resolution Toggle:
      * Toggles resolution on joystick click, button X on Tab 0, or by holding DPAD Up and pressing MENU.
@@ -470,7 +472,7 @@ int HOT_CODE update(uint32_t time) {
 
     if (current_tab == 5) update_diagnostics(blit_now());
 
-    logic_duration = blit_now() - update_start;
+    logic_duration = blit_now_us() - update_start;
     return 0;
 }
 
@@ -566,12 +568,13 @@ static void draw_telemetry_bar(int y, const char *label, float val, float min_va
  */
 void render(uint32_t time) {
     (void)time;
-    uint32_t render_start = blit_now();
+    uint32_t render_start_ms = blit_now();
+    uint32_t render_start_us = blit_now_us();
     if (have_previous_render) {
-        frame_interval_ms = render_start - previous_render_ms;
+        frame_interval_ms = render_start_ms - previous_render_ms;
         if (frame_interval_ms > peak_frame_interval_ms) peak_frame_interval_ms = frame_interval_ms;
     }
-    previous_render_ms = render_start;
+    previous_render_ms = render_start_ms;
     have_previous_render = true;
 
     // 1. Draw dynamic background grid
@@ -846,35 +849,32 @@ void render(uint32_t time) {
         blit_surface_fill_rect(&blit_fb, box);
 
         // Border outline
-        blit_fb.pen = blit_pen_init(0, 200, 255, 255);
-        blit_surface_line(&blit_fb, blit_point_init(box.x, box.y), blit_point_init(box.x + box.w, box.y));
-        blit_surface_line(&blit_fb, blit_point_init(box.x, box.y + box.h), blit_point_init(box.x + box.w, box.y + box.h));
-        blit_surface_line(&blit_fb, blit_point_init(box.x, box.y), blit_point_init(box.x, box.y + box.h));
-        blit_surface_line(&blit_fb, blit_point_init(box.x + box.w, box.y), blit_point_init(box.x + box.w, box.y + box.h));
+        blit_fb.pen = blit_pen_rgb(0, 200, 255);
+        blit_surface_rect(&blit_fb, box);
 
         // Text metrics
         char buf[32];
-        blit_fb.pen = blit_pen_init(255, 255, 255, 255);
+        blit_fb.pen = blit_pen_rgb(255, 255, 255);
         
         sprintf(buf, "FPS: %lu", (unsigned long)current_fps);
         blit_surface_text(&blit_fb, buf, &blit_minimal_font, blit_point_init(box.x + sc_x(5), box.y + sc_y(4)), true, BLIT_ALIGN_LEFT);
 
-        sprintf(buf, "LOG: %lu ms", (unsigned long)logic_duration);
+        sprintf(buf, "LOG: %lu us", (unsigned long)logic_duration);
         blit_surface_text(&blit_fb, buf, &blit_minimal_font, blit_point_init(box.x + sc_x(5), box.y + sc_y(14)), true, BLIT_ALIGN_LEFT);
 
-        sprintf(buf, "REN: %lu ms", (unsigned long)render_duration);
+        sprintf(buf, "REN: %lu us", (unsigned long)render_duration);
         blit_surface_text(&blit_fb, buf, &blit_minimal_font, blit_point_init(box.x + sc_x(5), box.y + sc_y(24)), true, BLIT_ALIGN_LEFT);
 
         // Visual Load Bar
-        blit_fb.pen = blit_pen_init(60, 60, 60, 255);
+        blit_fb.pen = blit_pen_rgb(60, 60, 60);
         blit_surface_fill_rect(&blit_fb, blit_rect_init(box.x + sc_x(5), box.y + sc_y(36), sc_x(85), sc_y(3)));
 
         uint32_t total_time = logic_duration + render_duration;
-        float load = (float)total_time / 10.0f; // Target 10ms for 100fps
+        float load = (float)total_time / 16667.0f; // Target 16.6ms for 60fps
         if (load > 1.0f) load = 1.0f;
         int bar_w = (int)(load * (float)sc_x(85));
 
-        blit_fb.pen = (load > 0.85f) ? blit_pen_init(255, 50, 50, 255) : blit_pen_init(0, 255, 127, 255);
+        blit_fb.pen = (load > 0.85f) ? blit_pen_rgb(255, 50, 50) : blit_pen_rgb(0, 255, 127);
         blit_surface_fill_rect(&blit_fb, blit_rect_init(box.x + sc_x(5), box.y + sc_y(36), bar_w, sc_y(3)));
     }
 
@@ -887,5 +887,5 @@ void render(uint32_t time) {
         last_fps_update = current_time;
     }
     
-    render_duration = blit_now() - render_start;
+    render_duration = blit_now_us() - render_start_us;
 }
